@@ -272,18 +272,18 @@ impl SysTray {
     )?;
 
     let mut tray_menu = MenuBuilder::new(&self.app_handle)
-      .text(MenuEvent::OpenSettings, "Open settings")
-      .text(MenuEvent::BrowseWidgets, "Browse widgets...")
+      .text(MenuEvent::OpenSettings, "打开设置")
+      .text(MenuEvent::BrowseWidgets, "浏览小组件…")
       .item(&configs_menu)
       .text(MenuEvent::ReloadConfigs, {
         #[cfg(windows)]
         {
           // Windows needs to triple escape ampersands.
-          "Empty cache &&& reload configs"
+          "清空缓存并重新加载配置"
         }
         #[cfg(not(windows))]
         {
-          "Empty cache & reload configs"
+          "清空缓存并重新加载配置"
         }
       })
       .separator();
@@ -308,7 +308,7 @@ impl SysTray {
       tray_menu = tray_menu.separator();
     }
 
-    let tray_menu = tray_menu.text(MenuEvent::Exit, "Exit").build()?;
+    let tray_menu = tray_menu.text(MenuEvent::Exit, "退出").build()?;
 
     // Set "Open settings" as the default menu item on Windows.
     #[cfg(windows)]
@@ -459,7 +459,7 @@ impl SysTray {
           "settings",
           WebviewUrl::App(route.into()),
         )
-        .title("Settings - Zebar")
+        .title("设置 - Zebar")
         .focused(true)
         .visible(true)
         .inner_size(900., 600.)
@@ -494,7 +494,7 @@ impl SysTray {
     startup_configs: &[StartupConfig],
   ) -> anyhow::Result<Submenu<Wry>> {
     let mut packs_menu =
-      SubmenuBuilder::new(&self.app_handle, "Widget packs");
+      SubmenuBuilder::new(&self.app_handle, "小组件包");
 
     // Add each widget config to the menu.
     for pack in widget_packs.values() {
@@ -546,7 +546,7 @@ impl SysTray {
       MenuEvent::EditWidgetPack {
         pack_id: pack.id.clone(),
       },
-      "Pack settings",
+      "组件包设置",
     );
 
     Ok(pack_menu.build()?)
@@ -586,8 +586,8 @@ impl SysTray {
           .collect::<Vec<_>>();
 
         let label = match preset_states.len() {
-          0 => format!("Run '{}'", preset.name),
-          _ => format!("({}) Run '{}'", preset_states.len(), preset.name),
+          0 => format!("运行「{}」", preset.name),
+          _ => format!("({}) 运行「{}」", preset_states.len(), preset.name),
         };
 
         let toggle_preset_item = CheckMenuItem::with_id(
@@ -615,13 +615,13 @@ impl SysTray {
         pack_id: pack_id.clone(),
         widget_name: widget_config.name.clone(),
       },
-      "Widget settings",
+      "小组件设置",
     );
 
     // Add a submenu for toggling the widget's presets on startup.
     if !widget_config.presets.is_empty() {
       let mut widget_startup_menu =
-        SubmenuBuilder::new(&self.app_handle, "Run on start-up");
+        SubmenuBuilder::new(&self.app_handle, "开机自启");
 
       for preset in &widget_config.presets {
         let is_launched_on_startup =

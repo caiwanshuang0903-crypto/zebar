@@ -1,0 +1,175 @@
+diff --git a/dist/index.jsx b/dist/index.jsx
+index 51431319bc9aa590e6c7245fb1ab232c4ddd4dc2..c749ccb39db19fc2d6973e8c972dcca1a603d4f0 100644
+--- a/dist/index.jsx
++++ b/dist/index.jsx
+@@ -64,7 +64,7 @@ var AccordionTrigger = (props) => {
+         stroke-width="2"
+         d="m6 9l6 6l6-6"
+       />
+-      <title>Arrow</title>
++      <title>箭头</title>
+     </svg>
+   </_Accordion.Trigger></_Accordion.Header>;
+ };
+@@ -368,7 +368,7 @@ var BreadcrumbEllipsis = (props) => {
+     {...rest}
+   >
+     <IconDots class="h-4 w-4" />
+-    <span class="sr-only">More</span>
++    <span class="sr-only">更多</span>
+   </span>;
+ };
+ function Breadcrumbs(props) {
+@@ -754,7 +754,7 @@ function CheckboxInput(props) {
+         stroke-width="2"
+         d="m5 12l5 5L20 7"
+       />
+-      <title>Checkbox</title>
++      <title>复选框</title>
+     </svg></_Checkbox.Indicator></_Checkbox.Control>
+   </_Checkbox>;
+ }
+@@ -935,7 +935,7 @@ var ComboboxTrigger = (props) => {
+         stroke-width="2"
+         d="m8 9l4-4l4 4m0 6l-4 4l-4-4"
+       />
+-      <title>Arrow</title>
++      <title>箭头</title>
+     </svg></ComboboxPrimitive.Icon>
+   </ComboboxPrimitive.Trigger></ComboboxPrimitive.Control>;
+ };
+@@ -976,7 +976,7 @@ var ComboboxItem = (props) => {
+         stroke-width="2"
+         d="m5 12l5 5L20 7"
+       />
+-      <title>Checked</title>
++      <title>已选中</title>
+     </svg></ComboboxPrimitive.ItemIndicator>
+     <ComboboxPrimitive.ItemLabel>{local.children}</ComboboxPrimitive.ItemLabel>
+   </ComboboxPrimitive.Item>;
+@@ -1018,7 +1018,7 @@ var ContextMenuSubTrigger = (props) => {
+         stroke-width="2"
+         d="m9 6l6 6l-6 6"
+       />
+-      <title>Arrow</title>
++      <title>箭头</title>
+     </svg>
+   </ContextMenuPrimitive.SubTrigger>;
+ };
+@@ -1085,7 +1085,7 @@ var ContextMenuCheckboxItem = (props) => {
+         stroke-width="2"
+         d="m5 12l5 5L20 7"
+       />
+-      <title>Checkbox</title>
++      <title>复选框</title>
+     </svg></ContextMenuPrimitive.ItemIndicator>
+     {local.children}
+   </ContextMenuPrimitive.CheckboxItem>;
+@@ -1119,7 +1119,7 @@ var ContextMenuRadioItem = (props) => {
+           d="M7 3.34a10 10 0 1 1-4.995 8.984L2 12l.005-.324A10 10 0 0 1 7 3.34"
+         />
+       </g>
+-      <title>Radio</title>
++      <title>单选按钮</title>
+     </svg></ContextMenuPrimitive.ItemIndicator>
+     {local.children}
+   </ContextMenuPrimitive.RadioItem>;
+@@ -1211,7 +1211,7 @@ var DialogContent = (props) => {
+           stroke-width="2"
+           d="M18 6L6 18M6 6l12 12"
+         />
+-        <title>Close</title>
++        <title>关闭</title>
+       </svg></DialogPrimitive.CloseButton>
+     </DialogPrimitive.Content>
+   </DialogPrimitive.Portal>;
+@@ -1419,7 +1419,7 @@ var DropdownMenuSubTrigger = (props) => {
+         stroke-width="2"
+         d="m9 6l6 6l-6 6"
+       />
+-      <title>Arrow</title>
++      <title>箭头</title>
+     </svg>
+   </DropdownMenuPrimitive.SubTrigger>;
+ };
+@@ -1460,7 +1460,7 @@ var DropdownMenuCheckboxItem = (props) => {
+         stroke-width="2"
+         d="m5 12l5 5L20 7"
+       />
+-      <title>Checkbox</title>
++      <title>复选框</title>
+     </svg></DropdownMenuPrimitive.ItemIndicator>
+     {props.children}
+   </DropdownMenuPrimitive.CheckboxItem>;
+@@ -1494,7 +1494,7 @@ var DropdownMenuRadioItem = (props) => {
+           d="M7 3.34a10 10 0 1 1-4.995 8.984L2 12l.005-.324A10 10 0 0 1 7 3.34"
+         />
+       </g>
+-      <title>Radio</title>
++      <title>单选按钮</title>
+     </svg></DropdownMenuPrimitive.ItemIndicator>
+     {props.children}
+   </DropdownMenuPrimitive.RadioItem>;
+@@ -1637,7 +1637,7 @@ var MenubarSubTrigger = (props) => {
+         stroke-width="2"
+         d="m9 6l6 6l-6 6"
+       />
+-      <title>Arrow</title>
++      <title>箭头</title>
+     </svg>
+   </MenubarPrimitive.SubTrigger>;
+ };
+@@ -1729,7 +1729,7 @@ var MenubarCheckboxItem = (props) => {
+         stroke-width="2"
+         d="m5 12l5 5L20 7"
+       />
+-      <title>Checkbox</title>
++      <title>复选框</title>
+     </svg></MenubarPrimitive.ItemIndicator>
+     {local.children}
+   </MenubarPrimitive.CheckboxItem>;
+@@ -1763,7 +1763,7 @@ var MenubarRadioItem = (props) => {
+           d="M7 3.34a10 10 0 1 1-4.995 8.984L2 12l.005-.324A10 10 0 0 1 7 3.34"
+         />
+       </g>
+-      <title>Radio</title>
++      <title>单选按钮</title>
+     </svg></MenubarPrimitive.ItemIndicator>
+     {local.children}
+   </MenubarPrimitive.RadioItem>;
+@@ -2087,7 +2087,7 @@ var PopoverContent = (props) => {
+         stroke-width="2"
+         d="M18 6L6 18M6 6l12 12"
+       />
+-      <title>Close</title>
++      <title>关闭</title>
+     </svg></PopoverPrimitive.CloseButton>
+   </PopoverPrimitive.Content></PopoverPrimitive.Portal>;
+ };
+@@ -2221,7 +2221,7 @@ function SelectInput(props) {
+           stroke-width="2"
+           d="m5 12l5 5L20 7"
+         />
+-        <title>Checked</title>
++        <title>已选中</title>
+       </svg></_Select.ItemIndicator>
+       <_Select.ItemLabel>{props2.item.textValue}</_Select.ItemLabel>
+     </_Select.Item>}
+@@ -2331,7 +2331,7 @@ var SheetContent = (props) => {
+           stroke-width="2"
+           d="M18 6L6 18M6 6l12 12"
+         />
+-        <title>Close</title>
++        <title>关闭</title>
+       </svg></DialogPrimitive2.CloseButton>
+     </DialogPrimitive2.Content>
+   </DialogPrimitive2.Portal>;
+@@ -2649,7 +2649,7 @@ var ToastContent = (props) => {
+         stroke-width="2"
+         d="M18 6L6 18M6 6l12 12"
+       />
+-      <title>Close</title>
++      <title>关闭</title>
+     </svg></ToastPrimitive.CloseButton>
+   </div>;
+ };

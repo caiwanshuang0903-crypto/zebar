@@ -36,7 +36,7 @@ export function Sidebar(props: SidebarProps) {
       <div class="flex justify-between items-center">
         <img
           src="/logo-128x128.png"
-          alt="Zebar logo"
+          alt="Zebar 标志"
           class={cn(
             'w-8 h-8 m-2 ml-4 transition-all',
             isCollapsed() && 'w-5 h-5',
@@ -60,24 +60,24 @@ export function Sidebar(props: SidebarProps) {
       <SidebarItem
         isCollapsed={isCollapsed()}
         icon={<IconHome class="size-6" />}
-        tooltip="Home"
+        tooltip="主页"
         href="/"
       >
-        <div class="truncate">My widgets</div>
+        <div class="truncate">我的小组件</div>
       </SidebarItem>
 
       <SidebarItem
         isCollapsed={isCollapsed()}
         icon={<IconWorldSearch class="size-6" />}
-        tooltip="Marketplace"
+        tooltip="小组件市场"
         href="/marketplace"
       >
-        <div class="truncate">Marketplace</div>
+        <div class="truncate">小组件市场</div>
       </SidebarItem>
 
       {!isCollapsed() && (
         <h3 class="px-4 text-xs font-medium text-muted-foreground truncate mt-3">
-          Downloaded packs
+          已下载的组件包
         </h3>
       )}
 
@@ -89,7 +89,7 @@ export function Sidebar(props: SidebarProps) {
 
       {!isCollapsed() && (
         <h3 class="px-4 text-xs font-medium text-muted-foreground truncate mt-3">
-          Custom packs
+          自定义组件包
         </h3>
       )}
 

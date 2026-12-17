@@ -44,13 +44,13 @@ export function MarketplacePage() {
     <div class="container mx-auto pt-3.5 pb-32 space-y-6">
       <div class="space-y-3">
         <AppBreadcrumbs
-          entries={[{ href: '/marketplace', content: 'Marketplace' }]}
+          entries={[{ href: '/marketplace', content: '小组件市场' }]}
         />
 
-        <h1 class="text-3xl font-bold tracking-tight">Marketplace</h1>
+        <h1 class="text-3xl font-bold tracking-tight">小组件市场</h1>
 
         <p class="text-muted-foreground">
-          Discover and install widget packs that other users have created.
+          发现并安装其他用户创建的组件包。
         </p>
       </div>
 
@@ -58,7 +58,7 @@ export function MarketplacePage() {
         {inputProps => (
           <TextField
             id="search"
-            placeholder="Search widget packs..."
+            placeholder="搜索组件包…"
             class="w-full sm:w-[300px]"
             {...inputProps()}
           />
@@ -71,12 +71,12 @@ export function MarketplacePage() {
             <IconAlertCircle class="h-12 w-12 text-destructive mx-auto mb-4" />
 
             <h3 class="text-xl font-semibold mb-2">
-              Unable to load marketplace.
+              无法加载小组件市场。
             </h3>
 
             <p class="text-muted-foreground mb-6">
               {marketplacePacks.allPacks.error.message ||
-                'An unexpected error occurred while loading widget packs.'}
+                '加载组件包时出现未知错误。'}
             </p>
           </div>
         </div>
@@ -94,7 +94,7 @@ export function MarketplacePage() {
                       src={
                         pack.previewImageUrls?.[0] || '/placeholder.svg'
                       }
-                      alt={`Preview of ${pack.name}`}
+                      alt={`${pack.name} 的预览图`}
                       width={600}
                       height={400}
                       class="object-cover w-full h-full transition-transform group-hover:scale-105"
@@ -104,7 +104,7 @@ export function MarketplacePage() {
                     <div class="space-y-1">
                       <h3 class="font-medium leading-none">{pack.name}</h3>
                       <p class="text-sm text-muted-foreground">
-                        by {pack.publishedId.split('.')[0]}
+                        作者：{pack.publishedId.split('.')[0]}
                       </p>
                     </div>
                     <div class="flex items-center gap-2">
@@ -118,7 +118,7 @@ export function MarketplacePage() {
                         }}
                       >
                         <IconEye class="h-4 w-4" />
-                        <span class="sr-only">Preview</span>
+                        <span class="sr-only">预览</span>
                       </Button>
                       <Button
                         variant="ghost"
@@ -128,14 +128,14 @@ export function MarketplacePage() {
                           e.preventDefault();
                           await marketplacePacks.install(pack);
                           toaster.show({
-                            title: 'Widget pack installed!',
-                            description: `Widget pack ${pack.name} v${pack.latestVersion} installed successfully.`,
+                            title: '组件包安装成功！',
+                            description: `组件包 ${pack.name} v${pack.latestVersion} 已成功安装。`,
                             variant: 'default',
                           });
                         }}
                       >
                         <IconDownload class="h-4 w-4" />
-                        <span class="sr-only">Install</span>
+                        <span class="sr-only">安装</span>
                       </Button>
                     </div>
                   </div>
@@ -147,7 +147,7 @@ export function MarketplacePage() {
           {filteredPacks().length === 0 && (
             <div class="text-center py-12">
               <p class="text-lg text-muted-foreground">
-                No widget packs found matching your criteria.
+                没有找到符合条件的组件包。
               </p>
             </div>
           )}

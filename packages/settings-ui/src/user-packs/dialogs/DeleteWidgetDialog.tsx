@@ -18,22 +18,21 @@ export function DeleteWidgetDialog(props: DeleteWidgetDialogProps) {
   return (
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle>Delete Widget</AlertDialogTitle>
+        <AlertDialogTitle>删除小组件</AlertDialogTitle>
         <AlertDialogDescription class="space-y-2">
-          <p>Are you sure you want to delete "{props.widget.name}"?</p>
+          <p>确定要删除「{props.widget.name}」吗？</p>
           <p>
-            This will remove the widget from the <code>zpack.json</code>{' '}
-            file. Other files will not be affected.
+            这会把该小组件从 <code>zpack.json</code> 文件中移除，其他文件不受影响。
           </p>
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogClose>Cancel</AlertDialogClose>
+        <AlertDialogClose>取消</AlertDialogClose>
         <AlertDialogAction
           onClick={() => props.onDelete()}
           class="bg-red-500 hover:bg-red-600"
         >
-          Delete
+          删除
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>

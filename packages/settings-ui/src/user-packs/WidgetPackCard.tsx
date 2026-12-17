@@ -45,7 +45,7 @@ export function WidgetPackCard(props: WidgetPackCardProps) {
 
             {props.pack.type === 'marketplace' && (
               <CardDescription class="mt-1">
-                by {props.pack.metadata.packId.split('.')[0]}
+                作者：{props.pack.metadata.packId.split('.')[0]}
               </CardDescription>
             )}
           </div>
@@ -85,7 +85,7 @@ export function WidgetPackCard(props: WidgetPackCardProps) {
 
         <div class="text-sm">
           <p>
-            <strong>Widgets:</strong> {props.pack.widgets.length}
+            <strong>小组件数：</strong> {props.pack.widgets.length}
           </p>
         </div>
       </CardContent>

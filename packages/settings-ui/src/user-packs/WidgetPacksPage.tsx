@@ -34,13 +34,13 @@ export function WidgetPacksPage() {
       <AppBreadcrumbs entries={[]} />
 
       <div class="flex justify-between items-center mb-6">
-        <h1 class="text-3xl font-bold">My widgets</h1>
+        <h1 class="text-3xl font-bold">我的小组件</h1>
         <div class="flex gap-2">
           <Dialog>
             <DialogTrigger>
               <Button variant="outline">
                 <IconFolderPlus class="mr-2 h-4 w-4" />
-                Create new pack
+                新建组件包
               </Button>
             </DialogTrigger>
             <CreateWidgetPackDialog onSubmit={onCreatePack} />
@@ -55,7 +55,7 @@ export function WidgetPacksPage() {
             }}
           >
             <IconBrandGithub class="mr-2 h-4 w-4" />
-            Submit to marketplace
+            提交到小组件市场
           </Button>
         </div>
       </div>
@@ -63,10 +63,10 @@ export function WidgetPacksPage() {
       <Tabs defaultValue="downloaded" class="w-full">
         <TabsList>
           <TabsTrigger value="downloaded">
-            Downloaded ({userPacks.downloadedPacks()?.length})
+            已下载 ({userPacks.downloadedPacks()?.length})
           </TabsTrigger>
           <TabsTrigger value="custom">
-            Custom ({userPacks.customPacks()?.length})
+            自定义 ({userPacks.customPacks()?.length})
           </TabsTrigger>
         </TabsList>
 

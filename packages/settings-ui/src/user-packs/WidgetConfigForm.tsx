@@ -137,7 +137,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
       <Card>
         <CardHeader>
           <CardTitle class="text-lg font-semibold">
-            Widget settings
+            小组件设置
           </CardTitle>
         </CardHeader>
 
@@ -146,7 +146,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
             {(inputProps, field) => (
               <TextField
                 id="html-path"
-                label="HTML path"
+                label="HTML 路径"
                 placeholder="path/to/widget.html"
                 disabled={props.disabled}
                 error={field.error()}
@@ -158,8 +158,8 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
           <Field of={configForm} path="includeFiles">
             {(inputProps, field) => (
               <ChipField
-                label="Included file paths"
-                description="Files that will be packaged and served with your widget (like HTML, CSS, JS, images). Glob patterns like '*.js' or 'dist/**' are supported."
+                label="包含的文件路径"
+                description="会随小组件一起打包和提供的文件（如 HTML、CSS、JS、图片）。支持 '*.js' 或 'dist/**' 这类通配符模式。"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}
@@ -171,22 +171,22 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
             {(inputProps, field) => (
               <SelectField
                 id="z-order"
-                label="Z-order"
-                placeholder="Select z-order"
+                label="窗口层级"
+                placeholder="选择窗口层级"
                 disabled={props.disabled}
                 error={field.error()}
                 options={[
                   {
                     value: 'normal',
-                    label: 'Normal',
+                    label: '普通',
                   },
                   {
                     value: 'top_most',
-                    label: 'Top-most (above all)',
+                    label: '置顶（在所有窗口之上）',
                   },
                   {
                     value: 'bottom_most',
-                    label: 'Bottom-most (on desktop)',
+                    label: '置底（贴在桌面上）',
                   },
                 ]}
                 {...inputProps()}
@@ -198,7 +198,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
             {(inputProps, field) => (
               <SwitchField
                 id="shown-in-taskbar"
-                label="Shown in taskbar"
+                label="在任务栏显示"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}
@@ -210,7 +210,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
             {(inputProps, field) => (
               <SwitchField
                 id="focused"
-                label="Focused on launch"
+                label="启动时聚焦"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}
@@ -222,7 +222,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
             {(inputProps, field) => (
               <SwitchField
                 id="resizable"
-                label="Resizable"
+                label="可调整大小"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}
@@ -234,7 +234,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
             {(inputProps, field) => (
               <SwitchField
                 id="transparent"
-                label="Transparent"
+                label="透明"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}
@@ -248,10 +248,9 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
             disabled={props.disabled}
           />
 
-          <h3 class="text-lg font-semibold">Shell privileges</h3>
+          <h3 class="text-lg font-semibold">Shell 权限</h3>
           <small class="text-sm text-muted-foreground">
-            Configure which shell commands are allowed to be executed by
-            the widget.
+            配置允许该小组件执行的 shell 命令。
           </small>
 
           {configForm.value.privileges.shellCommands.map((_, index) => (
@@ -264,8 +263,8 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                   {(inputProps, field) => (
                     <TextField
                       id={`privilege-program-${index}`}
-                      label="Program"
-                      placeholder="Program name or full path"
+                      label="程序"
+                      placeholder="程序名或完整路径"
                       disabled={props.disabled}
                       error={field.error()}
                       {...inputProps()}
@@ -280,8 +279,8 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                   {(inputProps, field) => (
                     <TextField
                       id={`privilege-args-${index}`}
-                      label="Arguments regex (use .* to allow all)"
-                      placeholder="Regular expression for allowed arguments"
+                      label="参数正则（用 .* 表示全部允许）"
+                      placeholder="允许的参数的正则表达式"
                       disabled={props.disabled}
                       error={field.error()}
                       {...inputProps()}
@@ -304,7 +303,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                     </Button>
                   )}
                 />
-                <TooltipContent>Delete shell command</TooltipContent>
+                <TooltipContent>删除 shell 命令</TooltipContent>
               </Tooltip>
             </div>
           ))}
@@ -315,14 +314,14 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
             disabled={props.disabled}
             onClick={addNewShellCommand}
           >
-            Add allowed shell command +
+            添加允许的 shell 命令 +
           </Button>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle class="text-lg font-semibold">Presets</CardTitle>
+          <CardTitle class="text-lg font-semibold">预设</CardTitle>
         </CardHeader>
 
         <CardContent class="space-y-4">
@@ -333,7 +332,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                   {(inputProps, field) => (
                     <TextField
                       id={`name-${index}`}
-                      label="Preset name"
+                      label="预设名称"
                       error={field.error()}
                       disabled={props.disabled}
                       {...inputProps()}
@@ -354,7 +353,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                       </Button>
                     )}
                   />
-                  <TooltipContent>Delete preset</TooltipContent>
+                  <TooltipContent>删除预设</TooltipContent>
                 </Tooltip>
               </div>
 
@@ -363,23 +362,23 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                   {(inputProps, field) => (
                     <SelectField
                       id={`anchor-${index}`}
-                      label="Anchor"
+                      label="锚点"
                       error={field.error()}
                       disabled={props.disabled}
                       options={
                         [
-                          { value: 'top_left', label: 'Top left' },
-                          { value: 'top_center', label: 'Top center' },
-                          { value: 'top_right', label: 'Top right' },
-                          { value: 'center_left', label: 'Center left' },
-                          { value: 'center', label: 'Center' },
-                          { value: 'center_right', label: 'Center right' },
-                          { value: 'bottom_left', label: 'Bottom left' },
+                          { value: 'top_left', label: '左上' },
+                          { value: 'top_center', label: '上中' },
+                          { value: 'top_right', label: '右上' },
+                          { value: 'center_left', label: '中左' },
+                          { value: 'center', label: '居中' },
+                          { value: 'center_right', label: '中右' },
+                          { value: 'bottom_left', label: '左下' },
                           {
                             value: 'bottom_center',
-                            label: 'Bottom center',
+                            label: '下中',
                           },
-                          { value: 'bottom_right', label: 'Bottom right' },
+                          { value: 'bottom_right', label: '右下' },
                         ] as const
                       }
                       {...inputProps()}
@@ -411,14 +410,14 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                   {(inputProps, field) => (
                     <SelectField
                       id={`monitor-${index}`}
-                      label="Target monitor(s)"
+                      label="目标显示器"
                       error={field.error()}
                       disabled={props.disabled}
                       options={
                         [
-                          { value: 'primary', label: 'Primary' },
-                          { value: 'secondary', label: 'Secondary' },
-                          { value: 'all', label: 'All' },
+                          { value: 'primary', label: '主显示器' },
+                          { value: 'secondary', label: '副显示器' },
+                          { value: 'all', label: '全部' },
                         ] as const
                       }
                       {...inputProps()}
@@ -433,7 +432,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                   {(inputProps, field) => (
                     <TextField
                       id={`offset-x-${index}`}
-                      label="Offset X"
+                      label="X 偏移"
                       error={field.error()}
                       disabled={props.disabled}
                       {...inputProps()}
@@ -446,7 +445,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                   {(inputProps, field) => (
                     <TextField
                       id={`offset-y-${index}`}
-                      label="Offset Y"
+                      label="Y 偏移"
                       error={field.error()}
                       disabled={props.disabled}
                       {...inputProps()}
@@ -461,7 +460,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                   {(inputProps, field) => (
                     <TextField
                       id={`width-${index}`}
-                      label="Width"
+                      label="宽度"
                       error={field.error()}
                       disabled={props.disabled}
                       {...inputProps()}
@@ -474,7 +473,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                   {(inputProps, field) => (
                     <TextField
                       id={`height-${index}`}
-                      label="Height"
+                      label="高度"
                       error={field.error()}
                       disabled={props.disabled}
                       {...inputProps()}
@@ -492,8 +491,8 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                     <SwitchField
                       id={`dock-enabled-${index}`}
                       class="flex flex-wrap items-center gap-x-4 [&>:last-child]:w-full"
-                      label="Dock to edge (Windows-only)"
-                      description="Whether to dock the widget to the monitor edge and reserve screen space for it."
+                      label="吸附到边缘（仅 Windows）"
+                      description="是否将小组件吸附到显示器边缘，并为其预留屏幕空间。"
                       error={field.error()}
                       disabled={props.disabled}
                       {...inputProps()}
@@ -517,8 +516,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                       )}
                     />
                     <TooltipContent>
-                      Dock to edge has no effect with a centered anchor
-                      point.
+                      锚点居中时，吸附到边缘不起作用。
                     </TooltipContent>
                   </Tooltip>
                 </Show>
@@ -535,7 +533,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                         <>
                           <SwitchField
                             id={`dock-edge-switch-${index}`}
-                            label="Dock to nearest detected edge"
+                            label="吸附到最近的检测边缘"
                             class="flex items-center gap-x-4"
                             error={field.error()}
                             disabled={props.disabled}
@@ -556,14 +554,14 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                           <Show when={inputProps().value}>
                             <SelectField
                               id={`dock-edge-dropdown-${index}`}
-                              label="Edge"
+                              label="边缘"
                               disabled={props.disabled}
                               options={(
                                 [
-                                  { value: 'top', label: 'Top' },
-                                  { value: 'bottom', label: 'Bottom' },
-                                  { value: 'left', label: 'Left' },
-                                  { value: 'right', label: 'Right' },
+                                  { value: 'top', label: '上' },
+                                  { value: 'bottom', label: '下' },
+                                  { value: 'left', label: '左' },
+                                  { value: 'right', label: '右' },
                                 ] as const
                               ).filter(opt =>
                                 anchorToEdges(
@@ -585,8 +583,8 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
                       {(inputProps, field) => (
                         <TextField
                           id={`dock-margin-${index}`}
-                          label="Margin after window"
-                          description="Margin to reserve after the widget window. Can be positive or negative."
+                          label="窗口后边距"
+                          description="小组件窗口之后预留的边距，可为正数或负数。"
                           error={field.error()}
                           disabled={props.disabled}
                           {...inputProps()}
@@ -603,7 +601,7 @@ export function WidgetConfigForm(props: WidgetConfigFormProps) {
             class="w-full"
             disabled={props.disabled}
           >
-            Add new preset +
+            添加新预设 +
           </Button>
         </CardContent>
       </Card>

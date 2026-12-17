@@ -21,19 +21,18 @@ export function DeleteWidgetPackDialog(
   return (
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle>Delete Widget Pack</AlertDialogTitle>
+        <AlertDialogTitle>删除组件包</AlertDialogTitle>
         <AlertDialogDescription>
-          Are you sure you want to delete "{props.pack.name}"? This action
-          cannot be undone.
+          确定要删除「{props.pack.name}」吗？此操作无法撤销。
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogClose>Cancel</AlertDialogClose>
+        <AlertDialogClose>取消</AlertDialogClose>
         <AlertDialogAction
           onClick={() => props.onDelete(props.pack.id)}
           class="bg-red-500 hover:bg-red-600"
         >
-          Delete
+          删除
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>

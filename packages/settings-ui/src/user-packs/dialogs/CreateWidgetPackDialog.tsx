@@ -50,9 +50,9 @@ export function CreateWidgetPackDialog(
   return (
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Create Widget Pack</DialogTitle>
+        <DialogTitle>创建组件包</DialogTitle>
         <DialogDescription>
-          Enter a name for your new widget pack.
+          为新组件包输入名称。
         </DialogDescription>
       </DialogHeader>
 
@@ -60,7 +60,7 @@ export function CreateWidgetPackDialog(
         {(inputProps, field) => (
           <TextField
             id="name"
-            label="Pack Name"
+            label="组件包名称"
             placeholder="my-widget-pack"
             error={field.error()}
             {...inputProps()}
@@ -72,8 +72,8 @@ export function CreateWidgetPackDialog(
         {(inputProps, field) => (
           <TextField
             id="description"
-            label="Description (optional)"
-            placeholder="A collection of beautiful widgets..."
+            label="描述（可选）"
+            placeholder="一套精美的小组件…"
             error={field.error()}
             {...inputProps()}
           />
@@ -82,11 +82,11 @@ export function CreateWidgetPackDialog(
 
       <DialogFooter>
         <Dialog.CloseButton>
-          <Button variant="outline">Cancel</Button>
+          <Button variant="outline">取消</Button>
         </Dialog.CloseButton>
 
         <Dialog.CloseButton onClick={onSubmit}>
-          <Button>Create</Button>
+          <Button>创建</Button>
         </Dialog.CloseButton>
       </DialogFooter>
     </DialogContent>

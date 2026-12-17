@@ -44,10 +44,9 @@ export function WidgetCachingSubform(props: WidgetCachingSubformProps) {
 
   return (
     <div>
-      <h3 class="text-lg font-semibold">Cache settings</h3>
+      <h3 class="text-lg font-semibold">缓存设置</h3>
       <p class="text-sm text-muted-foreground mb-3">
-        Any web requests made by the widget will be cached for offline
-        availability & faster loading.
+        小组件发出的网络请求会被缓存，以便离线可用并加快加载。
       </p>
 
       <div class="space-y-2 mb-3">
@@ -55,7 +54,7 @@ export function WidgetCachingSubform(props: WidgetCachingSubformProps) {
           {inputProps => (
             <CacheDurationField
               id="default-duration"
-              label="Default cache duration"
+              label="默认缓存时长"
               disabled={props.disabled}
               {...inputProps()}
             />
@@ -63,7 +62,7 @@ export function WidgetCachingSubform(props: WidgetCachingSubformProps) {
         </Field>
       </div>
 
-      <h3 class="text-sm font-medium">Cache rules</h3>
+      <h3 class="text-sm font-medium">缓存规则</h3>
       <div class="space-y-2">
         {cachingForm.value.rules.map((_, index) => (
           <div class="flex items-center space-x-2">
@@ -71,7 +70,7 @@ export function WidgetCachingSubform(props: WidgetCachingSubformProps) {
               {inputProps => (
                 <TextField
                   id="rule-url"
-                  placeholder="URL regex"
+                  placeholder="URL 正则"
                   class="flex-grow"
                   disabled={props.disabled}
                   {...inputProps()}
@@ -99,7 +98,7 @@ export function WidgetCachingSubform(props: WidgetCachingSubformProps) {
                   rules.filter((_, i) => i !== index),
                 )
               }
-              aria-label="Remove rule"
+              aria-label="删除规则"
             >
               <IconX class="h-4 w-4" />
             </Button>
@@ -118,7 +117,7 @@ export function WidgetCachingSubform(props: WidgetCachingSubformProps) {
           }
           class="w-full"
         >
-          Add cache rule +
+          添加缓存规则 +
         </Button>
       </div>
     </div>
@@ -200,18 +199,18 @@ function CacheDurationField(props: CacheDurationFieldProps) {
     <>
       <SelectField
         id={props.id}
-        placeholder="Select cache duration"
+        placeholder="选择缓存时长"
         label={props.label}
         disabled={props.disabled}
         options={
           [
-            { value: SelectOptions.OneHour, label: '1 hour' },
-            { value: SelectOptions.OneDay, label: '1 day' },
-            { value: SelectOptions.OneWeek, label: '1 week' },
-            { value: SelectOptions.Custom, label: 'Custom' },
+            { value: SelectOptions.OneHour, label: '1 小时' },
+            { value: SelectOptions.OneDay, label: '1 天' },
+            { value: SelectOptions.OneWeek, label: '1 周' },
+            { value: SelectOptions.Custom, label: '自定义' },
             {
               value: SelectOptions.NoCache,
-              label: 'No cache',
+              label: '不缓存',
             },
           ] as const
         }
@@ -229,7 +228,7 @@ function CacheDurationField(props: CacheDurationFieldProps) {
       <Show when={selectValue() === SelectOptions.Custom}>
         <NumberField
           id={props.id}
-          placeholder="Cache duration (seconds)"
+          placeholder="缓存时长（秒）"
           value={customValue()}
           disabled={props.disabled}
           onChange={value => {

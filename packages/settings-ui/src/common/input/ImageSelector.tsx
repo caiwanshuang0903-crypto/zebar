@@ -17,7 +17,7 @@ export function ImageSelector(props: ImageSelectorProps) {
       multiple: true,
       filters: [
         {
-          name: 'Images',
+          name: '图片',
           extensions: ['png', 'jpg', 'jpeg'],
         },
       ],
@@ -48,7 +48,7 @@ export function ImageSelector(props: ImageSelectorProps) {
               class="mb-3 data-[disabled]:opacity-70"
               data-disabled={props.disabled || null}
             >
-              No preview images selected
+              未选择预览图片
             </p>
 
             <Button
@@ -58,7 +58,7 @@ export function ImageSelector(props: ImageSelectorProps) {
               disabled={props.disabled}
             >
               <IconPlus class="h-4 w-4 mr-2" />
-              Add images
+              添加图片
             </Button>
           </div>
         </div>
@@ -69,7 +69,7 @@ export function ImageSelector(props: ImageSelectorProps) {
           <div class="relative group aspect-square border rounded-md overflow-hidden">
             <img
               src={convertFileSrc(path)}
-              alt={`Preview ${index + 1}`}
+              alt={`预览图 ${index + 1}`}
               class="w-full h-full object-cover rounded-md"
             />
 
