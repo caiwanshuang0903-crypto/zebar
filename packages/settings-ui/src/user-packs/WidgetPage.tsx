@@ -129,8 +129,8 @@ export function WidgetPage() {
             <div class="flex items-center justify-end border-t p-4">
               <div class="flex items-center">
                 <span class="text-sm font-normal text-muted-foreground mr-2">
-                  {selectedConfigStates().length} open (
-                  {selectedPresetStates().length} for preset)
+                  {selectedConfigStates().length} 个已打开（当前预设 
+                  {selectedPresetStates().length} 个）
                 </span>
 
                 <Button
@@ -144,10 +144,10 @@ export function WidgetPage() {
                     )
                   }
                 >
-                  <Show when={selectedPreset()} fallback="No presets">
+                  <Show when={selectedPreset()} fallback="无预设">
                     {selectedPresetStates().length === 0
-                      ? `Open ${selectedPreset()}`
-                      : `Close ${selectedPreset()}`}
+                      ? `打开 ${selectedPreset()}`
+                      : `关闭 ${selectedPreset()}`}
                   </Show>
                 </Button>
 

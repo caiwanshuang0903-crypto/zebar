@@ -35,7 +35,7 @@ export function CreateWidgetForm(props: CreateWidgetFormProps) {
         <Field of={form} path="name">
           {(inputProps, field) => (
             <TextField
-              label="Widget Name"
+              label="小组件名称"
               placeholder="my-cool-widget"
               error={field.error()}
               {...inputProps}
@@ -48,10 +48,10 @@ export function CreateWidgetForm(props: CreateWidgetFormProps) {
         <Field of={form} path="template">
           {inputProps => (
             <SelectField
-              label="Template"
-              placeholder="Select a template"
+              label="模板"
+              placeholder="选择模板"
               options={[
-                { label: 'React Buildless', value: 'react_buildless' },
+                { label: 'React（免构建）', value: 'react_buildless' },
                 { label: 'Solid TypeScript', value: 'solid_typescript' },
               ]}
               {...inputProps}

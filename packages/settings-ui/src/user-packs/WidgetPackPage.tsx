@@ -46,7 +46,7 @@ export function WidgetPackPage() {
           ]}
         />
 
-        <h1 class="text-3xl font-bold mb-4">Widget Pack</h1>
+        <h1 class="text-3xl font-bold mb-4">组件包</h1>
 
         <WidgetPackForm
           pack={selectedPack()}
@@ -64,13 +64,13 @@ export function WidgetPackPage() {
         <Card>
           <CardContent class="pt-6">
             <div class="flex justify-between items-center mb-4">
-              <h2 class="text-xl font-semibold">Widgets</h2>
+              <h2 class="text-xl font-semibold">小组件</h2>
 
               <Dialog>
                 <DialogTrigger>
                   <Button variant="outline" disabled={isMarketplacePack()}>
                     <IconPlus class="mr-2 h-4 w-4" />
-                    Add widget
+                    添加小组件
                   </Button>
                 </DialogTrigger>
                 <CreateWidgetDialog
@@ -83,9 +83,9 @@ export function WidgetPackPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>HTML Path</TableHead>
-                  <TableHead class="w-[100px]">Actions</TableHead>
+                  <TableHead>名称</TableHead>
+                  <TableHead>HTML 路径</TableHead>
+                  <TableHead class="w-[100px]">操作</TableHead>
                 </TableRow>
               </TableHeader>
 
@@ -133,7 +133,7 @@ export function WidgetPackPage() {
                       colSpan={3}
                       class="text-center text-muted-foreground"
                     >
-                      No widgets added yet
+                      尚未添加小组件
                     </TableCell>
                   </TableRow>
                 )}

@@ -88,8 +88,8 @@ export function WidgetPackForm(props: WidgetPackFormProps) {
     if (validImages.length !== images.length) {
       toaster.show({
         title:
-          'Some images were outside the pack directory and were ignored.',
-        description: `${images.length - validImages.length} image(s) were ignored.`,
+          '部分图片不在组件包目录内，已忽略。',
+        description: `已忽略 ${images.length - validImages.length} 张图片。`,
         variant: 'destructive',
       });
     }
@@ -104,8 +104,8 @@ export function WidgetPackForm(props: WidgetPackFormProps) {
           <Field of={form} path="name">
             {(inputProps, field) => (
               <TextField
-                label="Name"
-                placeholder="My widget pack"
+                label="名称"
+                placeholder="我的组件包"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}
@@ -116,9 +116,9 @@ export function WidgetPackForm(props: WidgetPackFormProps) {
           <Field of={form} path="version">
             {(inputProps, field) => (
               <TextField
-                label="Version"
+                label="版本"
                 placeholder="0.0.0"
-                description="Version number when published to the marketplace."
+                description="发布到小组件市场时的版本号。"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}
@@ -129,8 +129,8 @@ export function WidgetPackForm(props: WidgetPackFormProps) {
           <Field of={form} path="description">
             {(inputProps, field) => (
               <TextField
-                label="Description (optional)"
-                placeholder="A collection of beautiful widgets..."
+                label="描述（可选）"
+                placeholder="一套精美的小组件…"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}
@@ -141,8 +141,8 @@ export function WidgetPackForm(props: WidgetPackFormProps) {
           <Field of={form} path="tags">
             {(inputProps, field) => (
               <ChipField
-                label="Tags (optional)"
-                placeholder="Press enter to add tags..."
+                label="标签（可选）"
+                placeholder="按回车添加标签…"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}
@@ -151,7 +151,7 @@ export function WidgetPackForm(props: WidgetPackFormProps) {
           </Field>
 
           <FormField
-            label="Preview images"
+            label="预览图片"
             disabled={props.disabled}
             error={form.getFieldError('previewImages')}
           >
@@ -166,8 +166,8 @@ export function WidgetPackForm(props: WidgetPackFormProps) {
           <Field of={form} path="repositoryUrl">
             {(inputProps, field) => (
               <TextField
-                label="Repository URL (optional)"
-                description="The URL of the repository containing the widget pack."
+                label="仓库 URL（可选）"
+                description="存放该组件包的仓库地址。"
                 disabled={props.disabled}
                 error={field.error()}
                 {...inputProps()}

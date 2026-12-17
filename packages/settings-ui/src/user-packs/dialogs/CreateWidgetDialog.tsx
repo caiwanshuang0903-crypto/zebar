@@ -26,9 +26,9 @@ export function CreateWidgetDialog(props: CreateWidgetDialogProps) {
   return (
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Add new widget</DialogTitle>
+        <DialogTitle>添加新小组件</DialogTitle>
         <DialogDescription>
-          Create a new widget in this pack.
+          在此组件包中创建一个新小组件。
         </DialogDescription>
       </DialogHeader>
 
@@ -38,7 +38,7 @@ export function CreateWidgetDialog(props: CreateWidgetDialogProps) {
 
       <DialogFooter>
         <Dialog.CloseButton>
-          <Button variant="outline">Cancel</Button>
+          <Button variant="outline">取消</Button>
         </Dialog.CloseButton>
 
         <Dialog.CloseButton
@@ -47,7 +47,7 @@ export function CreateWidgetDialog(props: CreateWidgetDialogProps) {
           }
         >
           <Button disabled={!form()?.value.name.trim()}>
-            Create widget
+            创建小组件
           </Button>
         </Dialog.CloseButton>
       </DialogFooter>

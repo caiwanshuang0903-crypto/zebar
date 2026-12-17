@@ -32,7 +32,7 @@ export function PreviewBar(props: PreviewBarProps) {
   return (
     <div class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-black rounded-lg px-4 py-3 shadow-lg flex items-center gap-4 text-white z-50">
       <p>
-        Previewing <span class="font-medium">{props.pack.name}</span>
+        正在预览 <span class="font-medium">{props.pack.name}</span>
       </p>
 
       <SelectInput
@@ -57,7 +57,7 @@ export function PreviewBar(props: PreviewBarProps) {
 
       <Button variant="ghost" size="sm" onClick={() => props.onStop()}>
         <IconPlayerPause class="h-4 w-4 mr-2" />
-        Stop Preview
+        停止预览
       </Button>
     </div>
   );

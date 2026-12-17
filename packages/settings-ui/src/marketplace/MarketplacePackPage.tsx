@@ -66,7 +66,7 @@ export function MarketplacePackPage() {
             <div class="space-y-3">
               <AppBreadcrumbs
                 entries={[
-                  { href: '/marketplace', content: 'Marketplace' },
+                  { href: '/marketplace', content: '小组件市场' },
                   {
                     href: `/marketplace/${selectedPack().publishedId}`,
                     content: selectedPack().publishedId,
@@ -88,14 +88,14 @@ export function MarketplacePackPage() {
               <div class="flex items-center gap-4 text-sm text-muted-foreground">
                 <div class="flex items-center gap-2">
                   <span>
-                    by {selectedPack().publishedId.split('.')[0]}
+                    作者：{selectedPack().publishedId.split('.')[0]}
                   </span>
                 </div>
                 <span>
-                  Published{' '}
+                  发布于{' '}
                   {new Date(
                     selectedPack().versions?.[0].createdAt,
-                  ).toLocaleDateString()}
+                  ).toLocaleDateString('zh-CN')}
                 </span>
               </div>
             </div>
@@ -107,7 +107,7 @@ export function MarketplacePackPage() {
                   selectedPack().previewImageUrls[currentImageIndex()] ||
                   '/placeholder.svg'
                 }
-                alt={`${selectedPack().name} preview ${currentImageIndex() + 1}`}
+                alt={`${selectedPack().name} 预览图 ${currentImageIndex() + 1}`}
                 class="absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 object-contain"
               />
               <div class="absolute inset-0 flex items-center justify-between p-4">
@@ -147,14 +147,14 @@ export function MarketplacePackPage() {
                     onClick={async () => {
                       await marketplacePacks.install(selectedPack());
                       toaster.show({
-                        title: 'Widget pack installed!',
-                        description: `Widget pack ${selectedPack().name} v${selectedPack().latestVersion} installed successfully.`,
+                        title: '组件包安装成功！',
+                        description: `组件包 ${selectedPack().name} v${selectedPack().latestVersion} 已成功安装。`,
                         variant: 'default',
                       });
                     }}
                   >
                     <IconDownload class="mr-2 h-4 w-4" />
-                    Install
+                    安装
                   </Button>
                   <Button
                     variant="outline"
@@ -164,7 +164,7 @@ export function MarketplacePackPage() {
                     }
                   >
                     <IconEye class="mr-2 h-4 w-4" />
-                    Preview
+                    预览
                   </Button>
                 </div>
 
@@ -173,7 +173,7 @@ export function MarketplacePackPage() {
                     <Show when={selectedPack().repositoryUrl}>
                       {repositoryUrl => (
                         <div class="space-y-2 mt-3">
-                          <h3 class="font-medium">Repository</h3>
+                          <h3 class="font-medium">仓库</h3>
                           <a
                             class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground cursor-pointer"
                             onClick={e => {
@@ -189,7 +189,7 @@ export function MarketplacePackPage() {
                     </Show>
 
                     <div class="space-y-2 mt-1">
-                      <h3 class="font-medium">Tags</h3>
+                      <h3 class="font-medium">标签</h3>
                       <div class="flex flex-wrap gap-2">
                         {selectedPack().tags.map(tag => (
                           <Badge variant="secondary">{tag}</Badge>
@@ -205,15 +205,15 @@ export function MarketplacePackPage() {
                 {/* Content */}
                 <Tabs defaultValue="readme" class="space-y-6">
                   <TabsList>
-                    <TabsTrigger value="readme">Readme</TabsTrigger>
+                    <TabsTrigger value="readme">说明</TabsTrigger>
                     <TabsTrigger value="widgets">
-                      Included widgets
+                      包含的小组件
                       <Badge class="ml-1" variant="secondary">
                         {selectedPack().widgetNames.length}
                       </Badge>
                     </TabsTrigger>
                     <TabsTrigger value="versions">
-                      Versions
+                      版本
                       <Badge class="ml-1" variant="secondary">
                         {selectedPack().versions.length}
                       </Badge>
@@ -251,7 +251,7 @@ export function MarketplacePackPage() {
                                 •{' '}
                                 {new Date(
                                   version.createdAt,
-                                ).toLocaleDateString()}
+                                ).toLocaleDateString('zh-CN')}
                               </span>
                             </div>
                             <p class="text-sm text-muted-foreground">

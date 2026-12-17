@@ -4,30 +4,30 @@ const length = z
   .string()
   .regex(
     /^([+-]?\d+(?:\.\d+)?)(%|px)?$/,
-    "Not a valid length value. Must be of format '10px' or '10%'.",
+    "长度值无效，格式应为 '10px' 或 '10%'。",
   );
 
 const name = z
   .string()
-  .min(2, 'Name must be at least 2 characters.')
-  .max(28, 'Name cannot exceed 28 characters.')
+  .min(2, '名称至少需要 2 个字符。')
+  .max(28, '名称不能超过 28 个字符。')
   .regex(
     /^[a-z0-9][a-z0-9-_]*$/,
-    'Only lowercase letters, numbers, and the characters - and _ are allowed.',
+    '只能使用小写字母、数字以及 - 和 _ 字符。',
   );
 
 const version = z
   .string()
   .regex(
     /^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$/,
-    'Version must be in the format "x.y.z" (e.g. "1.0.0").',
+    '版本号格式应为 "x.y.z"（例如 "1.0.0"）。',
   );
 
 const widget = z.object({
   name,
   htmlPath: z.string().refine(path => path.endsWith('.html'), {
     message:
-      'Must be a valid HTML file path (e.g. "path/to/widget.html").',
+      '必须是有效的 HTML 文件路径（例如 "path/to/widget.html"）。',
   }),
   zOrder: z.enum(['normal', 'top_most', 'bottom_most']),
   shownInTaskbar: z.boolean(),
@@ -103,22 +103,22 @@ const widgetPack = z.object({
   version,
   description: z
     .string()
-    .max(1000, 'Description cannot exceed 1000 characters.'),
-  tags: z.array(z.string()).max(10, 'At most 10 tags are allowed.'),
+    .max(1000, '描述不能超过 1000 个字符。'),
+  tags: z.array(z.string()).max(10, '最多只能添加 10 个标签。'),
   previewImages: z
     .array(
       z
         .string()
         .refine(url => !url.startsWith('http'), {
-          message: 'Preview image must be a file within the widget pack.',
+          message: '预览图片必须是组件包内的文件。',
         })
         .refine(url => !url.includes(':\\') && !url.startsWith('/'), {
           message:
-            'Preview image must be a relative file path (e.g. "resources/preview.png")',
+            '预览图片必须是相对路径（例如 "resources/preview.png"）',
         }),
     )
-    .min(1, 'At least one preview image is required.')
-    .max(6, 'At most 6 preview images are allowed.'),
+    .min(1, '至少需要一张预览图片。')
+    .max(6, '最多只能添加 6 张预览图片。'),
   widgets: z.array(widget),
   repositoryUrl: z.string().url().or(z.literal('')),
 });
